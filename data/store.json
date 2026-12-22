@@ -1,0 +1,258 @@
+{
+ "photos": {
+  "photo_73e46b8f84ba": {
+   "id": "photo_73e46b8f84ba",
+   "image_id": "img_eyJrIjoibG9va3MvYXBpL2xucHc5bTdob0NxSy1IeUNySk1aLmpwZyIsImEiOiJhY2NfOW9tNktMeTlxRkF2IiwieCI6MTc5ODAyNTI1NzE3NH0._bDUOsdfiXTxC8JsE8HTHoMgNNkH_5gy698cF3lMXj8",
+   "size": 56949,
+   "content_type": "image/jpeg",
+   "expires_at": "2026-12-23T11:27:37.174Z",
+   "reuploads": 0,
+   "created_at": "2026-12-22T11:27:37+00:00"
+  }
+ },
+ "items": {
+  "item_41a68f535e48": {
+   "id": "item_41a68f535e48",
+   "name": "Red rib-knit cardigan",
+   "category": "outer",
+   "colour": "red",
+   "price": 52000.0,
+   "wears": 9,
+   "garment_url": "",
+   "garment_image_id": "img_eyJrIjoibG9va3MvYXBpL0YxRXhrZE5rYmVtdmxPcGFjaEJ5LmpwZyIsImEiOiJhY2NfOW9tNktMeTlxRkF2IiwieCI6MTc5ODAyNTI1NzQxMn0.ouVK36Z62wNH3eOW0M0dh37aCxnVDnO0lz4czNPFKxk",
+   "garment_file": "garment_item_41a68f535e48.jpg",
+   "slug": "red-rib-knit-cardigan",
+   "created_at": "2026-12-22T11:27:37+00:00"
+  },
+  "item_bf47597dd651": {
+   "id": "item_bf47597dd651",
+   "name": "Cream tie-front cardigan",
+   "category": "outer",
+   "colour": "ivory",
+   "price": 68000.0,
+   "wears": 4,
+   "garment_url": "",
+   "garment_image_id": "img_eyJrIjoibG9va3MvYXBpL0VDOFNmS1pvQnJfR3lpOWFuUV9pLmpwZyIsImEiOiJhY2NfOW9tNktMeTlxRkF2IiwieCI6MTc5ODAyNTI1NzU4NX0.b2Ndajdq4rWavYBmnZN5GMcspQ8-TYMh7ggVKxHsl2M",
+   "garment_file": "garment_item_bf47597dd651.jpg",
+   "slug": "cream-tie-front-cardigan",
+   "created_at": "2026-12-22T11:27:37+00:00"
+  },
+  "item_bd9bdb7a1afe": {
+   "id": "item_bd9bdb7a1afe",
+   "name": "Oversized denim jacket",
+   "category": "outer",
+   "colour": "blue",
+   "price": 89000.0,
+   "wears": 12,
+   "garment_url": "",
+   "garment_image_id": "img_eyJrIjoibG9va3MvYXBpLzdLX09hMWpNSEpBR3NVWFNpS2VvLmpwZyIsImEiOiJhY2NfOW9tNktMeTlxRkF2IiwieCI6MTc5ODAyNTI1NzcyNX0.fwVNVPtNFx0rh57HRMgec8vzT8h3RMYQUN0oke0PApY",
+   "garment_file": "garment_item_bd9bdb7a1afe.jpg",
+   "slug": "oversized-denim-jacket",
+   "created_at": "2026-12-22T11:27:37+00:00"
+  },
+  "item_b41402562f8a": {
+   "id": "item_b41402562f8a",
+   "name": "Denim pinafore set",
+   "category": "dress",
+   "colour": "blue",
+   "price": 59000.0,
+   "wears": 2,
+   "garment_url": "https://images.pexels.com/photos/6770820/pexels-photo-6770820.jpeg",
+   "garment_image_id": "",
+   "garment_file": "",
+   "slug": "denim-pinafore-set",
+   "created_at": "2026-12-22T11:27:37+00:00"
+  }
+ },
+ "looks": {
+  "look_bccf83691713": {
+   "id": "look_bccf83691713",
+   "item_id": "item_41a68f535e48",
+   "item_name": "Red rib-knit cardigan",
+   "status": "success",
+   "approved": false,
+   "cost_per_wear": 5778.0,
+   "started_at": "2026-12-22T11:27:37+00:00",
+   "started_epoch": 1797938857.749936,
+   "created_at": "2026-12-22T11:27:37+00:00",
+   "tryon_id": "448c23a6-de7e-4661-971e-c2badb3d3863",
+   "updated_at": "2026-12-22T11:38:14+00:00",
+   "polls": 29,
+   "waited_s": 105,
+   "result_path": "data/media/look_bccf83691713.jpg",
+   "result_url": "https://api.clothsyai.fabricvton.com/i/Y214eW1kamVtMDA0d3A2MGVkOHV4dmMyeS4xNzk4MDI1ODkz.IkuQoOWZ8z_m6ndhfTUvFUpE3i0",
+   "latency_ms": 636540
+  },
+  "look_bbf0443f9ae2": {
+   "id": "look_bbf0443f9ae2",
+   "item_id": "item_bf47597dd651",
+   "item_name": "Cream tie-front cardigan",
+   "status": "success",
+   "approved": false,
+   "cost_per_wear": 17000.0,
+   "started_at": "2026-12-22T11:27:37+00:00",
+   "started_epoch": 1797938857.7530599,
+   "created_at": "2026-12-22T11:27:37+00:00",
+   "tryon_id": "a0f1f9d7-9dd3-4f8f-9a15-f691219a62f5",
+   "updated_at": "2026-12-22T11:38:11+00:00",
+   "polls": 28,
+   "waited_s": 103,
+   "result_path": "data/media/look_bbf0443f9ae2.jpg",
+   "result_url": "https://api.clothsyai.fabricvton.com/i/Y214eW1kb3hoMDA1N3A2MGV6cjNja29vNi4xNzk4MDI1ODkx.TrdAa0Fdg5KLIY5AP5mvPj15H18",
+   "latency_ms": 634025
+  },
+  "look_9fb6f80a0007": {
+   "id": "look_9fb6f80a0007",
+   "item_id": "item_bd9bdb7a1afe",
+   "item_name": "Oversized denim jacket",
+   "status": "failed",
+   "approved": false,
+   "cost_per_wear": 7417.0,
+   "started_at": "2026-12-22T11:27:37+00:00",
+   "started_epoch": 1797938857.7552705,
+   "created_at": "2026-12-22T11:27:37+00:00",
+   "error": "rate_limited",
+   "error_message": "Too many try-ons started. Retry after the Retry-After interval.",
+   "latency_ms": 7645,
+   "updated_at": "2026-12-22T11:27:45+00:00"
+  },
+  "look_5bd69fa4fa4b": {
+   "id": "look_5bd69fa4fa4b",
+   "item_id": "item_bd9bdb7a1afe",
+   "item_name": "Oversized denim jacket",
+   "status": "failed",
+   "approved": false,
+   "cost_per_wear": 7417.0,
+   "started_at": "2026-12-22T11:38:31+00:00",
+   "started_epoch": 1797939511.520732,
+   "created_at": "2026-12-22T11:38:31+00:00",
+   "error": "server_error",
+   "error_message": "The try-on could not be started. No credit was used.",
+   "latency_ms": 9178,
+   "updated_at": "2026-12-22T11:38:40+00:00"
+  },
+  "look_390bd8640dbe": {
+   "id": "look_390bd8640dbe",
+   "item_id": "item_b41402562f8a",
+   "item_name": "Denim pinafore set",
+   "status": "processing",
+   "approved": false,
+   "cost_per_wear": 29500.0,
+   "started_at": "2026-12-22T11:38:51+00:00",
+   "started_epoch": 1797939531.4298878,
+   "created_at": "2026-12-22T11:38:51+00:00",
+   "tryon_id": "87d2051c-03d8-4c10-8661-6d67e7d98c09",
+   "updated_at": "2026-12-22T11:42:07+00:00",
+   "polls": 4,
+   "waited_s": 8
+  }
+ },
+ "checks": {
+  "check_aa6f89bb7733": {
+   "id": "check_aa6f89bb7733",
+   "candidate": {
+    "name": "cropped denim jacket",
+    "category": "outer",
+    "colour": "blue"
+   },
+   "price": 129000.0,
+   "overlaps": [
+    {
+     "item_id": "item_bd9bdb7a1afe",
+     "name": "Oversized denim jacket",
+     "score": 1.0,
+     "reasons": [
+      "same category (outer)",
+      "same colour (blue)",
+      "similar name (50% word overlap)"
+     ]
+    },
+    {
+     "item_id": "item_41a68f535e48",
+     "name": "Red rib-knit cardigan",
+     "score": 0.5,
+     "reasons": [
+      "same category (outer)"
+     ]
+    },
+    {
+     "item_id": "item_bf47597dd651",
+     "name": "Cream tie-front cardigan",
+     "score": 0.5,
+     "reasons": [
+      "same category (outer)"
+     ]
+    },
+    {
+     "item_id": "item_b41402562f8a",
+     "name": "Denim pinafore set",
+     "score": 0.5,
+     "reasons": [
+      "same colour (blue)",
+      "similar name (20% word overlap)"
+     ]
+    }
+   ],
+   "verdict": {
+    "decision": "wait",
+    "headline": "Your wardrobe already covers this: Oversized denim jacket",
+    "detail": "4 piece(s) overlap, the closest at 100%. At ₩129,000 you would need 43 wears at ₩3,000 per wear to break even.",
+    "break_even_wears": 43
+   },
+   "created_at": "2026-12-22T11:31:54+00:00"
+  },
+  "check_95343bfe02cd": {
+   "id": "check_95343bfe02cd",
+   "candidate": {
+    "name": "cropped denim jacket",
+    "category": "outer",
+    "colour": "blue"
+   },
+   "price": 129000.0,
+   "overlaps": [
+    {
+     "item_id": "item_bd9bdb7a1afe",
+     "name": "Oversized denim jacket",
+     "score": 1.0,
+     "reasons": [
+      "same category (outer)",
+      "same colour (blue)",
+      "similar name (50% word overlap)"
+     ]
+    },
+    {
+     "item_id": "item_41a68f535e48",
+     "name": "Red rib-knit cardigan",
+     "score": 0.5,
+     "reasons": [
+      "same category (outer)"
+     ]
+    },
+    {
+     "item_id": "item_bf47597dd651",
+     "name": "Cream tie-front cardigan",
+     "score": 0.5,
+     "reasons": [
+      "same category (outer)"
+     ]
+    },
+    {
+     "item_id": "item_b41402562f8a",
+     "name": "Denim pinafore set",
+     "score": 0.5,
+     "reasons": [
+      "same colour (blue)",
+      "similar name (20% word overlap)"
+     ]
+    }
+   ],
+   "verdict": {
+    "decision": "wait",
+    "headline": "Your wardrobe already covers this: Oversized denim jacket",
+    "detail": "4 piece(s) overlap, the closest at 100%. At ₩129,000 you would need 43 wears at ₩3,000 per wear to break even.",
+    "break_even_wears": 43
+   },
+   "created_at": "2026-12-22T11:36:17+00:00"
+  }
+ }
+}

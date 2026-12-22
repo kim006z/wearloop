@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WearLoop — try on what you already own</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">◕</span>
+    <span>WearLoop</span>
+  </div>
+  <div class="tagline">Try on what you already own — before you buy one more.</div>
+  <div class="mode {{ mode }}">{{ "Live try-on" if mode == "live" else "Demo mode" }}</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>See it on you. Then decide whether you need it at all.</h1>
+      <p>One full-body photo, the pieces you already own, and the Clothsy AI try-on API. WearLoop renders a piece on your photo, keeps the looks you approve, and tells you what a new purchase would duplicate.</p>
+    </div>
+    <ol class="flow">
+      <li><b>1</b> Add your photo</li>
+      <li><b>2</b> List what you own</li>
+      <li><b>3</b> Try on — approve</li>
+      <li><b>4</b> Check before you buy</li>
+    </ol>
+  </section>
+
+  <div class="grid">
+    <section class="panel span-5" id="step-photo">
+      <h2><span class="num">1</span> Your photo</h2>
+      <p class="hint">One full-body photo, taken in daylight against a plain wall. It stays on this server and is only sent to the try-on engine.</p>
+      <div class="photo-row">
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="photo-input" accept="image/jpeg,image/png" hidden />
+          <span id="dropzone-text">Choose a photo or drop it here</span>
+        </label>
+        <div class="photo-state" id="photo-state">No photo yet</div>
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="consent" />
+        <span>I am an adult and I agree to my photo being processed for virtual try-on.</span>
+      </label>
+      <p class="hint small" id="photo-meta"></p>
+    </section>
+
+    <section class="panel span-7" id="step-wardrobe">
+      <h2><span class="num">2</span> Your wardrobe</h2>
+      <form id="item-form" class="item-form">
+        <input name="name" placeholder="Garment name (e.g. red knit cardigan)" required />
+        <select name="category">
+          <option value="outer">outer</option>
+          <option value="top">top</option>
+          <option value="bottom">bottom</option>
+          <option value="dress">dress</option>
+          <option value="shoes">shoes</option>
+          <option value="bag">bag</option>
+          <option value="accessory">accessory</option>
+        </select>
+        <input name="colour" placeholder="colour" />
+        <input name="price" type="number" min="0" step="1000" placeholder="price paid (₩)" />
+        <input name="wears" type="number" min="0" step="1" placeholder="times worn" />
+        <input name="garment_url" placeholder="garment image URL (https://…)" class="wide" />
+        <label class="filebtn">
+          <input type="file" id="garment-input" name="garment_file" accept="image/jpeg,image/png" hidden />
+          <span id="garment-file-label">or upload a photo of the piece</span>
+        </label>
+        <button type="submit">Add piece</button>
+      </form>
+      <div class="summary" id="summary"></div>
+      <ul class="items" id="items"></ul>
+    </section>
+
+    <section class="panel span-12" id="step-looks">
+      <h2><span class="num">3</span> Looks on you</h2>
+      <p class="hint">Every render is an AI try-on, labelled as such. It is kept only after you approve it — that is the human check before anything reaches your wardrobe.</p>
+      <div class="looks" id="looks"></div>
+    </section>
+
+    <section class="panel span-12" id="step-buy">
+      <h2><span class="num">4</span> Before you buy</h2>
+      <p class="hint">Paste the piece you are about to buy. WearLoop compares it with what you own and tells you what it would replace.</p>
+      <form id="check-form" class="item-form">
+        <input name="name" placeholder="Product name (e.g. cropped denim jacket)" required />
+        <select name="category">
+          <option value="outer">outer</option>
+          <option value="top">top</option>
+          <option value="bottom">bottom</option>
+          <option value="dress">dress</option>
+          <option value="shoes">shoes</option>
+          <option value="bag">bag</option>
+          <option value="accessory">accessory</option>
+        </select>
+        <input name="colour" placeholder="colour" />
+        <input name="price" type="number" min="0" step="1000" placeholder="price (₩)" />
+        <button type="submit" class="wide-btn">Check my wardrobe</button>
+      </form>
+      <div class="verdict" id="verdict"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <span>WearLoop · virtual try-on with the Clothsy AI API · renders are labelled AI-generated</span>
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
