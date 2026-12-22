@@ -1,0 +1,19 @@
+WearLoop — try on what you already own, before you buy one more. Built on the Clothsy AI try-on API for HackTheFashion Global'26 (Styling & Wardrobe track).
+
+How the Clothsy AI try-on API is used:
+- POST /images for the shopper photo and garment photos (garmentImageId); product-image pieces use garmentImageUrl
+- POST /tryons with an Idempotency-Key returns 202 and a job id; GET /tryons/{id} is polled every 2.5 s until success or failed
+- resultUrl is downloaded untouched so the embedded AI label survives; errors branch on API codes, retries honour Retry-After, expired 24 h image ids re-upload automatically
+- Wardrobe side: live cost per wear and a before-you-buy overlap check
+
+Code: https://github.com/kim006z/wearloop
+Live run: 4 real Clothsy renders (10m 37s, 10m 34s, 17m 12s, 16m 15s in the hackathon queue), 155 pytest tests, CI green.
+
+Transcript:
+Every morning you open a closet full of clothes, and still reach for the same three pieces. WearLoop starts from the other side: try on what you already own, before you buy one more.
+One full-body photo, and the pieces you already own. This wardrobe has four pieces. The red cardigan cost fifty-two thousand won and has been worn nine times: five thousand seven hundred seventy-eight won a wear. The cream cardigan has been worn only four times, and it still needs nineteen more to reach three thousand won a wear.
+Press Try on. WearLoop uploads the garment photo to the Clothsy API, starts a try-on job with an idempotency key, and gets a job id back straight away. Then it polls every two and a half seconds, while the card shows how long the wait has been.
+Ten minutes thirty-seven seconds later, the render arrives: the red cardigan on her photo, labelled as an AI try-on, with the job trace underneath. She approves it, because only approved looks go into the wardrobe. The cream cardigan finished in ten minutes thirty-four.
+Under the hood, the API key never leaves the server. Image IDs live twenty-four hours, so an expired photo is re-uploaded silently. Rate limits and rejected photos come back as error codes: this look hit the rate limit, and the card shows the API's own message, with a Try again button. The result file is stored untouched, so its built-in AI label survives.
+Finally, before you buy. Paste the product you are considering: a cropped denim jacket at a hundred twenty-nine thousand won. WearLoop scores it against the wardrobe: four overlaps, the closest at a hundred percent. Your wardrobe already covers this. Forty-three wears to break even.
+WearLoop. A hundred and fifty-five tests, continuous integration green, and the source is on GitHub at kim006z slash wearloop, built on the Clothsy AI try-on API. Try on what you already own, before you buy one more.
