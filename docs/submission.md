@@ -23,7 +23,7 @@ The key lives only on the server (`CLOTHSY_API_KEY`); the browser talks to WearL
 - **Lifetimes handled.** Image ids live 24 h: the record stores `expiresAt`, and WearLoop silently re-uploads the shopper's own copy (kept at `data/shopper_photo.jpg` next to, not inside, the served media folder) before the next try-on once it has expired.
 - **Pre-flight validation** — JPEG/PNG magic bytes, ≤ 4 MB, https-only garment URLs and the consent gate are checked before any request is sent, so a bad file never costs a credit.
 
-What happened on the live run (HackTheFashion week, evening of 22 Dec): the first two try-ons finished in **10 m 37 s** and **10 m 34 s** (29 and 28 polls). The API docs say most results are ready in under 30 s; during hackathon peak the queue was clearly much longer. That is why WearLoop treats a try-on as a **job with an elapsed timer**, not a blocking spinner. Starting three try-ons in one minute also hit the documented rate limit (12 starts/min): one look came back `rate_limited`, showed the API message and a *Try again* button, and was retried afterwards.
+What happened on the live run (HackTheFashion week, evening of 22 Dec): four looks finished for four wardrobe pieces — **10 m 37 s** (red cardigan), **10 m 34 s** (cream cardigan), **17 m 12 s** (denim pinafore set, the product-URL path) and **16 m 15 s** (oversized denim jacket, retried after a rate limit). The API docs say most results are ready in under 30 s; during hackathon peak the queue was clearly much longer. That is why WearLoop treats a try-on as a **job with an elapsed timer**, not a blocking spinner. Starting several try-ons in one minute also hit the documented rate limit (12 starts/min): one look came back `rate_limited`, showed the API message and a *Try again* button, and was retried afterwards (one earlier retry came back `START_FAILED`, "No credit was used", and the next attempt succeeded).
 
 ## How we built it
 
@@ -44,7 +44,7 @@ What happened on the live run (HackTheFashion week, evening of 22 Dec): the firs
 
 ## Accomplishments
 
-- A live end-to-end run: one shopper photo uploaded, four wardrobe pieces (three garment photos uploaded via `POST /images`, one product-URL piece via `garmentImageUrl`), real try-on renders stored, approvals, and a purchase check verdict computed from the wardrobe.
+- A live end-to-end run: one shopper photo uploaded, four wardrobe pieces (three garment photos uploaded via `POST /images`, one product-URL piece via `garmentImageUrl`), four real try-on renders stored (10–17 minutes each during the hackathon queue), approvals, and a purchase check verdict computed from the wardrobe.
 - 155 passing tests and a green CI workflow covering the API contract point by point.
 - A UI that stays honest under API reality: pending timer, error codes, rate-limit messages, AI badges, photo-id expiry handling.
 
@@ -58,7 +58,7 @@ What happened on the live run (HackTheFashion week, evening of 22 Dec): the firs
 
 - The demo shopper is a Pexels stock model (credited in `demo_assets/CREDITS.md`), not the author; in real use the shopper uploads their own photo and ticks consent.
 - The demo wardrobe's prices and wear counts are illustrative.
-- Try-on time depends on the API queue (≈ 10.5 minutes during hackathon peak in our run; docs say typically under 30 s).
+- Try-on time depends on the API queue (10.5–17 minutes during hackathon peak in our run; docs say typically under 30 s).
 - Storage is a single JSON file; there is no multi-user auth.
 - There is no hosted URL: a live try-on needs a server-side API key. Run `python app.py` for demo mode with no key, or `CLOTHSY_API_KEY=… python app.py` for live mode — the repository's `data/` folder contains the demo run's real results.
 

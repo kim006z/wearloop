@@ -262,8 +262,11 @@ class WearLoopService:
             self.store.update("looks", look["id"], tryon_id=job.id)
 
         if not job.finished and hasattr(self.provider, "poll"):
+            base_polls = int(look.get("polls") or 0)
+
             def on_tick(tick: TryOnJob, waited: float) -> None:
-                self.store.update("looks", look["id"], polls=tick.polls, waited_s=int(waited))
+                # polls accumulate across polling sessions (e.g. after a restart)
+                self.store.update("looks", look["id"], polls=base_polls + tick.polls, waited_s=int(waited))
 
             try:
                 job = self.provider.poll(
@@ -330,9 +333,10 @@ class WearLoopService:
             if not look or look.get("status") != "processing":
                 return
             job = TryOnJob(id=str(look["tryon_id"]), status="pending")
+            base_polls = int(look.get("polls") or 0)
 
             def on_tick(tick: TryOnJob, waited: float) -> None:
-                self.store.update("looks", look_id, polls=tick.polls, waited_s=int(waited))
+                self.store.update("looks", look_id, polls=base_polls + tick.polls, waited_s=int(waited))
 
             job = self.provider.poll(job.id, interval=self.poll_interval, timeout=self.poll_timeout, on_tick=on_tick)
             if not job.finished:

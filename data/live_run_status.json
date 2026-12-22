@@ -69,7 +69,7 @@
     "colour": "blue",
     "name": "cropped denim jacket"
    },
-   "id": "check_a7fd3a0fad36",
+   "id": "check_0c6ff3283482",
    "overlaps": [
     {
      "item_id": "item_bd9bdb7a1afe",
@@ -122,7 +122,7 @@
    "status": "success",
    "started": "18:27:37",
    "tryon_id": "448c23a6-de7e-4661-971e-c2badb3d3863",
-   "polls": 28,
+   "polls": 29,
    "reported": "success",
    "latency_ms": 635957,
    "error": null,
@@ -133,7 +133,7 @@
    "status": "success",
    "started": "18:27:37",
    "tryon_id": "a0f1f9d7-9dd3-4f8f-9a15-f691219a62f5",
-   "polls": 27,
+   "polls": 28,
    "reported": "success",
    "latency_ms": 633571,
    "error": null,
@@ -150,22 +150,28 @@
    "error": "rate_limited",
    "error_message": "Too many try-ons started. Retry after the Retry-After interval."
   },
-  "look_5bd69fa4fa4b": {
-   "item": "Oversized denim jacket",
-   "status": "failed",
-   "started": "18:38:31",
-   "tryon_id": null,
-   "error": "server_error",
-   "error_message": "The try-on could not be started. No credit was used."
-  },
   "look_390bd8640dbe": {
    "item": "Denim pinafore set",
-   "status": "processing",
+   "status": "success",
    "started": "18:38:51",
    "tryon_id": "87d2051c-03d8-4c10-8661-6d67e7d98c09",
    "error": null,
-   "error_message": null
+   "error_message": null,
+   "polls": 56,
+   "reported": "success",
+   "latency_ms": 1031665
+  },
+  "look_84e1585129df": {
+   "item": "Oversized denim jacket",
+   "status": "success",
+   "started": "18:56:32",
+   "tryon_id": "6097d793-4b23-487e-9d0c-03abdde5be50",
+   "error": null,
+   "error_message": null,
+   "polls": 7,
+   "reported": "success",
+   "latency_ms": 974869
   }
  },
- "last_wait": "2026-12-22T18:38:14"
+ "last_wait": "2026-12-22T19:12:48"
 }

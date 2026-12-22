@@ -158,7 +158,7 @@ function renderLooks() {
         : "";
       const latency = look.latency_ms != null ? `Rendered in ${fmtDuration(look.latency_ms)}` : "";
       const trace = look.tryon_id
-        ? `POST /tryons → 202 · GET /tryons/{id} × ${look.polls || 1} polls · ${String(look.tryon_id).slice(0, 8)}`
+        ? `POST /tryons → 202 · GET /tryons/{id} every 2.5 s · ${String(look.tryon_id).slice(0, 8)}`
         : "";
       return `<article class="look ${look.approved ? "approved" : ""}">
         ${img}

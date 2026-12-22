@@ -48,6 +48,8 @@ def main() -> int:
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url, wait_until="networkidle")
+        # the sticky topbar would overlap element screenshots further down the page
+        page.add_style_tag(content=".topbar { position: static; }")
         page.wait_for_timeout(600)
 
         if not args.no_upload:
@@ -64,13 +66,16 @@ def main() -> int:
         page.wait_for_timeout(400)
         page.screenshot(path=os.path.join(args.out, "02-wardrobe.png"))
 
-        # looks panel
+        # looks panel (element screenshot: whole panel, even past the fold)
         page.locator("#step-looks").scroll_into_view_if_needed()
         page.wait_for_timeout(400)
-        page.screenshot(path=os.path.join(args.out, "03-looks.png"))
+        page.locator("#step-looks").screenshot(path=os.path.join(args.out, "03-looks.png"))
 
         if has_processing:
-            page.screenshot(path=os.path.join(args.out, "04-rendering.png"))
+            pending = page.locator("#looks .look.pending").first
+            pending.scroll_into_view_if_needed()
+            page.wait_for_timeout(300)
+            pending.screenshot(path=os.path.join(args.out, "04-rendering.png"))
 
         # approve the first finished look through the real button
         approve = page.locator("#looks .look:not(.pending):not(.failed) button.primary").first
@@ -79,7 +84,7 @@ def main() -> int:
             page.wait_for_timeout(700)
             page.locator("#step-looks").scroll_into_view_if_needed()
             page.wait_for_timeout(300)
-            page.screenshot(path=os.path.join(args.out, "05-look-approved.png"))
+            page.locator("#step-looks").screenshot(path=os.path.join(args.out, "05-look-approved.png"))
 
         # purchase check
         page.locator("#step-buy").scroll_into_view_if_needed()
@@ -90,7 +95,7 @@ def main() -> int:
         page.click("#check-form button[type=submit]")
         page.wait_for_selector("#verdict .card", timeout=5000)
         page.wait_for_timeout(400)
-        page.screenshot(path=os.path.join(args.out, "06-buy-check.png"))
+        page.locator("#step-buy").screenshot(path=os.path.join(args.out, "06-buy-check.png"))
 
         page.screenshot(path=os.path.join(args.out, "07-full-page.png"), full_page=True)
         browser.close()

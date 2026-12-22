@@ -1,0 +1,1 @@
+Press Try on. WearLoop uploads the garment photo to the Clothsy API, starts a try-on job with an idempotency key, and gets a job id back straight away. Then it polls every two and a half seconds, while the card shows how long the wait has been.

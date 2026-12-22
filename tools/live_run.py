@@ -182,7 +182,11 @@ def main() -> int:
         time.sleep(3)
         pending = []
         for look_id, rec in list(status["looks"].items()):
-            look = s.get(f"{base}/api/looks/{look_id}", timeout=30).json()["look"]
+            resp = s.get(f"{base}/api/looks/{look_id}", timeout=30)
+            if resp.status_code == 404:
+                status["looks"].pop(look_id, None)
+                continue
+            look = resp.json()["look"]
             rec["status"] = look["status"]
             rec["polls"] = look.get("polls")
             rec["tryon_id"] = look.get("tryon_id")

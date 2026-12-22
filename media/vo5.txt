@@ -1,0 +1,1 @@
+Under the hood, the API key never leaves the server. Image IDs live twenty-four hours, so an expired photo is re-uploaded silently. Rate limits and rejected photos come back as error codes: this look hit the rate limit, and the card shows the API's own message, with a Try again button. The result file is stored untouched, so its built-in AI label survives.
