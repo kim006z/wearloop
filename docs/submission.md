@@ -1,3 +1,5 @@
+This is the first submission text, kept for history. The current story is docs/submission_v2.md and the current demo video is https://youtu.be/mZ5Og7dAlTs.
+
 ## Inspiration
 
 Online clothes shopping is guesswork, and a return is the receipt of one bad guess. But the quieter waste is the wardrobe already sitting in the closet: a fourth black jacket worn twice, sitting at ₩2,900 a wear while three others wait.

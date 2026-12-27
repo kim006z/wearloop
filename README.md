@@ -4,7 +4,9 @@
 
 WearLoop is a wardrobe app built on the [Clothsy AI try-on API](https://clothsyai.fabricvton.com/docs/api/). You upload one photo of yourself and the pieces you already own, see them on your body, and get a straight answer when you are about to buy something that duplicates your wardrobe.
 
-Track: **Styling & Wardrobe** (HackTheFashion Global'26). Demo video: <https://youtu.be/k-bZfZU0gHE> · Devpost: <https://devpost.com/software/wearloop-try-on-what-you-already-own>
+Track: **Styling & Wardrobe** (HackTheFashion Global'26). Demo video (1:47, screen recording of the local app on the 22 Dec live run): <https://youtu.be/mZ5Og7dAlTs> · Devpost: <https://devpost.com/software/wearloop-try-on-what-you-already-own>
+
+The V2 submission story is in `docs/submission_v2.md`, with the three-step review notes in `docs/submission_v2_review.md`. The shorter original text is kept in `docs/submission.md`. Earlier narrated slideshow video: <https://youtu.be/k-bZfZU0gHE>.
 
 ---
 
