@@ -50,8 +50,9 @@
 
     <section class="panel span-7" id="step-wardrobe">
       <h2><span class="num">2</span> Your wardrobe</h2>
+      <p class="hint">Add each piece with what you paid and how many times you have worn it. Cost per wear updates every time you log a wear.</p>
       <form id="item-form" class="item-form">
-        <input name="name" placeholder="Garment name (e.g. red knit cardigan)" required />
+        <input name="name" placeholder="Garment name" required />
         <select name="category">
           <option value="outer">outer</option>
           <option value="top">top</option>
@@ -62,8 +63,8 @@
           <option value="accessory">accessory</option>
         </select>
         <input name="colour" placeholder="colour" />
-        <input name="price" type="number" min="0" step="1000" placeholder="price paid (₩)" />
-        <input name="wears" type="number" min="0" step="1" placeholder="times worn" />
+        <input name="price" type="number" min="0" step="1000" placeholder="price" />
+        <input name="wears" type="number" min="0" step="1" placeholder="wears" />
         <input name="garment_url" placeholder="garment image URL (https://…)" class="wide" />
         <label class="filebtn">
           <input type="file" id="garment-input" name="garment_file" accept="image/jpeg,image/png" hidden />
@@ -85,7 +86,7 @@
       <h2><span class="num">4</span> Before you buy</h2>
       <p class="hint">Paste the piece you are about to buy. WearLoop compares it with what you own and tells you what it would replace.</p>
       <form id="check-form" class="item-form">
-        <input name="name" placeholder="Product name (e.g. cropped denim jacket)" required />
+        <input name="name" placeholder="Product name" required />
         <select name="category">
           <option value="outer">outer</option>
           <option value="top">top</option>

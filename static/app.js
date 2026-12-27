@@ -190,7 +190,8 @@ setInterval(() => {
 
 async function uploadPhoto(file) {
   if (!$("#consent").checked) {
-    toast("Please tick the consent box first.");
+    $("#photo-input").value = "";
+    toast("Tick the consent box first, then choose your photo again.");
     return;
   }
   const data = new FormData();
@@ -198,9 +199,11 @@ async function uploadPhoto(file) {
   try {
     await api("/api/photo", { method: "POST", body: data });
     localPhotoPreview = URL.createObjectURL(file);
+    $("#photo-input").value = "";
     toast("Photo ready");
     await refresh();
   } catch (err) {
+    $("#photo-input").value = "";
     toast(err.message);
   }
 }

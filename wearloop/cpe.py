@@ -162,7 +162,8 @@ def purchase_verdict(price: float, overlaps: Sequence[Overlap], target: float = 
             "decision": "wait",
             "headline": f"Your wardrobe already covers this: {top.name}",
             "detail": (
-                f"{len(overlaps)} piece(s) overlap, the closest at {top.score:.0%}. "
+                f"{len(overlaps)} {'piece' if len(overlaps) == 1 else 'pieces'} overlap, "
+                f"the closest at {top.score:.0%}. "
                 f"At ₩{price:,.0f} you would need {break_even_wears(price, target):,} wears "
                 f"at ₩{target:,.0f} per wear to break even."
             ),

@@ -111,8 +111,8 @@ main {
 .item-form .wide { grid-column: span 3; }
 .item-form input[name="name"] { grid-column: span 2; }
 .item-form button {
-  padding: 10px 16px; border-radius: 10px; border: 0; background: var(--ink); color: #fff;
-  font: inherit; font-size: 13px; cursor: pointer;
+  padding: 10px 8px; border-radius: 10px; border: 0; background: var(--ink); color: #fff;
+  font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
 }
 .item-form button:hover { background: #2a2622; }
 .item-form .wide-btn { grid-column: span 2; }
@@ -187,11 +187,22 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 18px
 }
 .toast.show { opacity: 1; }
 
+@media (min-width: 901px) and (max-width: 1100px) {
+  .item-form input, .item-form select { padding: 10px 8px; }
+}
+
 @media (max-width: 900px) {
   .span-5, .span-7 { grid-column: span 12; }
   .item-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .item-form .wide, .item-form .wide-btn { grid-column: span 2; }
   .filebtn { grid-column: span 2; }
-  .items li { grid-template-columns: 46px 1fr auto; }
-  .items li .meta-line { grid-column: 2 / -1; }
+  .items li { grid-template-columns: 46px 1fr auto auto; gap: 6px 8px; }
+  .items li .meta-line { grid-column: 2; }
+}
+
+@media (max-width: 640px) {
+  .topbar { padding: 14px 16px; gap: 10px; }
+  .tagline { display: none; }
+  .mode { margin-left: auto; }
+  main { padding: 18px 14px 48px; }
 }
