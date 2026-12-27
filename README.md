@@ -61,6 +61,8 @@ The header badge shows **Live try-on** or **Demo mode**, so nobody mistakes a pl
 
 `data/` in this repository holds a real demo run made with the live API (one shopper photo, four wardrobe pieces, the rendered looks and their records). Start the app with the same `data/` folder to see the finished looks; without a key the app starts in demo mode.
 
+To regenerate the demo video, `tools/record_demo.py` drives the local app in Chromium (demo mode on a copy of `data/`, no API calls) and records it to `.tmp/v2/rec/`; the 1:47 cut is `docs/demo_v2_live.mp4`.
+
 ## Tests
 
 ```bash
